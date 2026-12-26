@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خبير التقنية | TECH HELP - موسوعة حلول الأجهزة والتكنولوجيا</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        cyber: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        [dir="ltr"] body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.85);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-tech-500 selection:text-white pb-16">
+
+    <!-- Login / Device Name Entry Overlay -->
+    <div id="loginOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-tech-950 to-slate-900 text-white">
+        <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-8 shadow-2xl space-y-6 text-center">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-br from-tech-500 to-cyber-400 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                <i class="fa-solid fa-microchip text-3xl"></i>
+            </div>
+            <div class="space-y-2">
+                <h2 class="text-2xl font-extrabold">أهلاً بك في خبير التقنية</h2>
+                <p class="text-sm text-slate-400">اكتب اسم جهازك للدخول إلى موسوعة الحلول التقنية (أي اسم مقبول!)</p>
+            </div>
+            <form onsubmit="handleDeviceLogin(event)" class="space-y-4">
+                <div class="text-start">
+                    <label for="deviceNameInput" class="block text-xs font-bold text-slate-300 mb-2">اسم جهازك</label>
+                    <input type="text" id="deviceNameInput" required placeholder="مثال: iPhone 15، لابتوب، أو أي اسم..." 
+                        class="w-full px-4 py-3.5 rounded-2xl bg-slate-800 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyber-400 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-tech-600 to-cyber-500 hover:opacity-95 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+                    <span>دخول إلى الموقع</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-tech-600 to-cyber-500 rounded-xl flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition">
+                        <i class="fa-solid fa-microchip text-xl md:text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-xl font-extrabold text-slate-900 dark:text-white leading-tight flex items-center gap-2">
+                            <span>خبير التقنية</span>
+                            <span class="hidden sm:inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-tech-100 text-tech-700 dark:bg-tech-900/50 dark:text-cyber-400">TECH HELP</span>
+                        </h1>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">موسوعة حلول الأجهزة الإلكترونية والتكنولوجيا</p>
+                    </div>
+                </a>
+
+                <!-- Nav Links (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600 dark:text-slate-300">
+                    <a href="#categories" class="hover:text-tech-600 dark:hover:text-cyber-400 transition">الأقسام الـ 12</a>
+                    <a href="#assistant" class="hover:text-tech-600 dark:hover:text-cyber-400 transition">المساعد الذكي</a>
+                    <a href="#specs" class="hover:text-tech-600 dark:hover:text-cyber-400 transition">موسوعة المواصفات</a>
+                    <a href="#security" class="hover:text-tech-600 dark:hover:text-cyber-400 transition">الأمان الرقمي</a>
+                    <a href="#news" class="hover:text-tech-600 dark:hover:text-cyber-400 transition">أخبار التقنية</a>
+                </nav>
+
+                <!-- Utility Controls -->
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutDevice()" id="deviceBadge" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition" title="اضغط لتغيير اسم الجهاز">
+                        <i class="fa-solid fa-mobile-screen text-tech-600 dark:text-cyber-400"></i>
+                        <span id="currentDeviceName"></span>
+                    </button>
+                    <button onclick="openAssistant()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-tech-600 to-cyber-600 text-white text-xs md:text-sm font-bold shadow hover:opacity-95 transition">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>اسأل المساعد</span>
+                    </button>
+                    <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="الوضع الليلي">
+                        <i class="fa-solid fa-moon dark:hidden text-slate-700"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-10 space-y-14">
+
+        <!-- Hero Section & Solution Center Search -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-tech-900 to-slate-900 text-white p-6 md:p-12 shadow-2xl border border-slate-800">
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px]"></div>
+            <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs md:text-sm font-semibold text-cyber-400">
+                    <i class="fa-solid fa-database"></i>
+                    <span>الهدف: موسوعة شاملة تضم 6,000 مشكلة تقنية حقيقية عبر 12 قسماً</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold leading-tight">
+                    ما هي المشكلة التقنية التي تواجهها اليوم؟
+                </h2>
+                <p class="text-slate-300 text-sm md:text-lg max-w-2xl mx-auto">
+                    ابحث في مركز الحلول للوصول إلى الأسباب المحتملة، خطوات الفحص الآمنة، الحلول الموثوقة، ومتى تحتاج إلى فني صيانة.
+                </p>
+
+                <!-- Smart Search Input -->
+                <div class="relative max-w-2xl mx-auto pt-2">
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-magnifying-glass absolute start-4 text-slate-400 text-lg"></i>
+                        <input type="text" id="techSearch" onkeyup="performSearch()" placeholder="اكتب مشكلتك... مثال: هاتفي لا يشحن، شاشة زرقاء، واي فاي بطيء..." 
+                            class="w-full py-4 ps-12 pe-12 rounded-2xl bg-white text-slate-900 placeholder-slate-400 shadow-xl focus:outline-none focus:ring-4 focus:ring-cyber-500/50 text-base md:text-lg">
+                        <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute end-4 text-slate-400 hover:text-slate-600 p-1">
+                            <i class="fa-solid fa-circle-xmark text-xl"></i>
+                        </button>
+                    </div>
+                    <!-- Quick Search Tags -->
+                    <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs md:text-sm">
+                        <span class="text-slate-400 py-1">الأكثر بحثاً:</span>
+                        <button onclick="setSearch('لا يشحن')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">هاتفي لا يشحن</button>
+                        <button onclick="setSearch('الشاشة الزرقاء')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">الشاشة الزرقاء</button>
+                        <button onclick="setSearch('Wi-Fi')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">ضعف Wi-Fi</button>
+                        <button onclick="setSearch('بطارية')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">نفاد البطارية</button>
+                        <button onclick="setSearch('FPS')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">انخفاض FPS</button>
+                    </div>
+                </div>
+
+                <!-- Live Search Results Dropdown -->
+                <div id="searchResults" class="hidden max-w-2xl mx-auto bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 text-start overflow-hidden mt-4">
+                    <div class="p-3 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center text-sm font-bold">
+                        <span id="searchCount">نتائج البحث</span>
+                        <button onclick="clearSearch()" class="text-tech-600 dark:text-cyber-400 hover:underline text-xs">إغلاق</button>
+                    </div>
+                    <div id="searchResultsList" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                </div>
+
+                <!-- Target Stats Bar -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl mx-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-cyber-400">6,000</div>
+                        <div class="text-xs text-slate-300">مشكلة مستهدفة</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-blue-400">12</div>
+                        <div class="text-xs text-slate-300">قسماً تقنياً</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-emerald-400">100%</div>
+                        <div class="text-xs text-slate-300">حلول موثقة وآمنة</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-purple-400">24/7</div>
+                        <div class="text-xs text-slate-300">مساعد تقني ذكي</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12 Categories Encyclopedia Grid -->
+        <section id="categories" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-tech-600 dark:text-cyber-400"></i>
+                        <span>الأقسام التقنية الـ 12</span>
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر قسماً لاستعراض المشاكل الحقيقية وحلولها خطوة بخطوة (تُضاف البيانات على دفعات موثوقة).</p>
+                </div>
+                <button onclick="filterCategory('all')" id="resetFilterBtn" class="hidden px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                    عرض جميع المشاكل
+                </button>
+            </div>
+
+            <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4">
+                <!-- Dynamically rendered -->
+            </div>
+        </section>
+
+        <!-- Featured / Filtered Problems Showcase -->
+        <section id="problemsSection" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 id="problemsHeading" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+                        أحدث المشاكل التقنية وحلولها الموثقة
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">انقر على أي مشكلة لفتح صفحتها الكاملة التي تحتوي على الأسباب، الخطوات، التحذيرات، والتقييم.</p>
+                </div>
+            </div>
+
+            <div id="problemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <!-- Dynamically rendered -->
+            </div>
+        </section>
+
+        <!-- Smart Tech Assistant Section -->
+        <section id="assistant" class="scroll-mt-24 bg-gradient-to-br from-tech-600 to-indigo-700 dark:from-slate-800 dark:to-slate-900 rounded-3xl p-6 md:p-10 text-white shadow-xl border border-tech-500/30 dark:border-slate-700">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                        <span>المساعد التقني الذكي</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">شخّص مشكلتك في ثوانٍ</h2>
+                    <p class="text-blue-100 dark:text-slate-300 text-sm md:text-base">
+                        اختر نوع جهازك والأعراض التي تظهر عليه، وسيقوم المساعد الذكي بتوجيهك فوراً إلى الحل المناسب وتحذيرات السلامة.
+                    </p>
+                </div>
+                <div class="lg:col-span-7 bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-2xl p-5 md:p-6 shadow-2xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold mb-1.5 text-slate-600 dark:text-slate-400">1. نوع الجهاز</label>
+                            <select id="assistantDevice" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-tech-500 text-sm font-semibold">
+                                <option value="phones">هاتف ذكي (Android / iPhone)</option>
+                                <option value="computers">كمبيوتر / لابتوب (Windows)</option>
+                                <option value="networks">راوتر / إنترنت وشبكات</option>
+                                <option value="tv">تلفزيون ذكي / شاشة</option>
+                                <option value="gaming">ألعاب / جهاز ألعاب</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1.5 text-slate-600 dark:text-slate-400">2. وصف سريع للمشكلة</label>
+                            <input type="text" id="assistantSymptom" placeholder="مثال: بطيء، شحن، صوت..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-tech-500 text-sm">
+                        </div>
+                    </div>
+                    <button onclick="runAssistantDiagnosis()" class="w-full py-3.5 rounded-xl bg-tech-600 hover:bg-tech-700 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>اعرض الحل المقترح الآن</span>
+                    </button>
+                    <div id="assistantResult" class="hidden mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specs Encyclopedia & Comparison -->
+        <section id="specs" class="scroll-mt-24 space-y-6">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-battery-three-quarters text-emerald-500"></i>
+                    <span>موسوعة الأجهزة والمواصفات</span>
+                </h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">مقارنات مبسطة لمساعدتك على فهم الهاردوير والاختيار الصحيح.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-memory"></i></div>
+                    <h3 class="font-bold text-lg mb-2">الذاكرة العشوائية (RAM) مقابل التخزين</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">الـ RAM تحدد قدرة الجهاز على فتح عدة تطبيقات بسلاسة في نفس الوقت، بينما التخزين (SSD/UFS) يحفظ صورك وبرامجك وملفاتك بشكل دائم.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-display"></i></div>
+                    <h3 class="font-bold text-lg mb-2">شاشات OLED مقابل IPS LCD</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">توفر شاشات OLED لوناً أسود حقيقياً وتبايناً ممتازاً وتوفيراً للطاقة في الوضع الليلي، بينما IPS تقدم ألواناً طبيعية وسعراً أقل وعمر افتراضي أطول ضد التطبع.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-microchip"></i></div>
+                    <h3 class="font-bold text-lg mb-2">كيف تختار المعالج المناسب؟</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">لا تعتمد على عدد الأنوية فقط؛ انظر إلى دقة التصنيع (مثل 4nm لتوفير الطاقة)، وتردد النواة، وأداء المعالج الرسومي (GPU) للألعاب والمونتاج.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Security & Tech News Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Digital Security -->
+            <section id="security" class="scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 class="text-2xl font-extrabold mb-5 flex items-center gap-2 text-slate-900 dark:text-white">
+                    <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+                    <span>الحماية والأمان الرقمي</span>
+                </h2>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <i class="fa-solid fa-key text-emerald-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">فعّل المصادقة الثنائية (2FA)</h4>
+                            <p class="text-slate-600 dark:text-slate-400">احمِ حساباتك عبر تطبيقات المصادقة حتى لو تم تسريب كلمة المرور.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <i class="fa-solid fa-fish-fins text-amber-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">اكتشاف الروابط الاحتيالية (Phishing)</h4>
+                            <p class="text-slate-600 dark:text-slate-400">لا تضغط على روابط تطلب بيانات بنكية أو تحديثات عاجلة من جهات مجهولة.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <i class="fa-solid fa-cloud-arrow-up text-blue-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">النسخ الاحتياطي الدوري</h4>
+                            <p class="text-slate-600 dark:text-slate-400">احتفظ بنسخة من ملفاتك المهمة سحابياً وعلى قرص خارجي لتجنب الفقدان.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Tech News -->
+            <section id="news" class="scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 class="text-2xl font-extrabold mb-5 flex items-center gap-2 text-slate-900 dark:text-white">
+                    <i class="fa-solid fa-newspaper text-tech-500"></i>
+                    <span>أخبار التكنولوجيا</span>
+                </h2>
+                <div class="space-y-4">
+                    <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-tech-500 transition">
+                        <span class="text-[11px] font-bold text-tech-600 dark:text-cyber-400">تحديثات الأنظمة • ديسمبر 2026</span>
+                        <h4 class="font-bold mt-1 text-slate-900 dark:text-white">تحسينات جديدة لإدارة البطارية والخصوصية في أحدث تحديثات Android وWindows</h4>
+                    </article>
+                    <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-tech-500 transition">
+                        <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">المعالجات • ديسمبر 2026</span>
+                        <h4 class="font-bold mt-1 text-slate-900 dark:text-white">الجيل الجديد من معالجات الهواتف يركز على كفاءة الطاقة والذكاء الاصطناعي المحلي</h4>
+                    </article>
+                    <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-tech-500 transition">
+                        <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400">الشبكات • ديسمبر 2026</span>
+                        <h4 class="font-bold mt-1 text-slate-900 dark:text-white">انتشار أوسع لأجهزة راوتر Wi-Fi 7 لتقليل زمن الاستجابة (Ping) في الألعاب</h4>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="font-bold text-slate-700 dark:text-slate-300">خبير التقنية | TECH HELP — مشروع موسوعي مفتوح قابل للنشر على GitHub Pages</p>
+            <p class="text-xs">ملاحظة الجودة: نلتزم بإضافة مشاكل حقيقية وحلول مجربة على دفعات، دون تكرار أو حلول مخترعة.</p>
+        </div>
+    </footer>
+
+    <!-- Dedicated Problem Detail Modal (Simulates Standalone Problem Page) -->
+    <div id="problemModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeProblemModal()">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col">
+            <!-- Modal Header -->
+            <div class="p-5 md:p-6 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 flex items-start justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div id="mIcon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0"></div>
+                    <div>
+                        <span id="mCategory" class="text-xs font-bold text-tech-600 dark:text-cyber-400"></span>
+                        <h3 id="mTitle" class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight"></h3>
+                        <p id="mDevices" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+                    </div>
+                </div>
+                <button onclick="closeProblemModal()" class="w-9 h-9 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-5 md:p-6 overflow-y-auto space-y-6">
+                <!-- Possible Causes -->
+                <div>
+                    <h4 class="font-bold text-base mb-2.5 flex items-center gap-2 text-slate-900 dark:text-white">
+                        <i class="fa-solid fa-magnifying-glass text-amber-500"></i>
+                        <span>الأسباب المحتملة للمشكلة:</span>
+                    </h4>
+                    <ul id="mCauses" class="list-disc list-inside space-y-1.5 text-sm text-slate-700 dark:text-slate-300"></ul>
+                </div>
+
+                <!-- Step by Step Solutions -->
+                <div>
+                    <h4 class="font-bold text-base mb-2.5 flex items-center gap-2 text-slate-900 dark:text-white">
+                        <i class="fa-solid fa-wrench text-emerald-500"></i>
+                        <span>الحلول الآمنة خطوة بخطوة:</span>
+                    </h4>
+                    <ol id="mSteps" class="list-decimal list-inside space-y-2 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700"></ol>
+                </div>
+
+                <!-- Safety Warning & Technician Advice -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/60">
+                        <h4 class="font-bold text-sm text-red-700 dark:text-red-400 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>تحذيرات السلامة:</span>
+                        </h4>
+                        <p id="mWarning" class="text-xs text-red-800 dark:text-red-200 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/60">
+                        <h4 class="font-bold text-sm text-blue-700 dark:text-blue-400 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>متى تحتاج إلى فني صيانة؟</span>
+                        </h4>
+                        <p id="mTech" class="text-xs text-blue-800 dark:text-blue-200 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- User Rating -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-sm font-bold text-slate-700 dark:text-slate-300">هل ساعدك هذا الحل؟</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="rateSolution(true)" class="px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 font-bold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-thumbs-up"></i> نعم، مفيد جداً
+                        </button>
+                        <button onclick="rateSolution(false)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-bold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-thumbs-down"></i> لم يحل المشكلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-full shadow-2xl font-bold text-sm flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        // 12 Target Categories (6,000 Total Goal)
+        const categories = [
+            { id: 'phones', name: 'مشاكل الهواتف', count: 1000, icon: 'fa-mobile-screen-button', color: 'text-blue-600 bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400' },
+            { id: 'computers', name: 'مشاكل الكمبيوتر', count: 800, icon: 'fa-laptop', color: 'text-indigo-600 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-400' },
+            { id: 'networks', name: 'الإنترنت والشبكات', count: 600, icon: 'fa-wifi', color: 'text-cyan-600 bg-cyan-100 dark:bg-cyan-900/30 dark:text-cyan-400' },
+            { id: 'tv', name: 'التلفزيونات والشاشات', count: 400, icon: 'fa-tv', color: 'text-purple-600 bg-purple-100 dark:bg-purple-900/30 dark:text-purple-400' },
+            { id: 'gaming', name: 'الألعاب وأجهزة الألعاب', count: 400, icon: 'fa-gamepad', color: 'text-pink-600 bg-pink-100 dark:bg-pink-900/30 dark:text-pink-400' },
+            { id: 'batteries', name: 'البطاريات والشواحن', count: 300, icon: 'fa-battery-half', color: 'text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400' },
+            { id: 'audio', name: 'السماعات والصوت', count: 300, icon: 'fa-headphones', color: 'text-amber-600 bg-amber-100 dark:bg-amber-900/30 dark:text-amber-400' },
+            { id: 'wearables', name: 'الساعات والأجهزة الذكية', count: 300, icon: 'fa-clock', color: 'text-teal-600 bg-teal-100 dark:bg-teal-900/30 dark:text-teal-400' },
+            { id: 'printers', name: 'الطابعات والماسحات', count: 250, icon: 'fa-print', color: 'text-slate-600 bg-slate-200 dark:bg-slate-800 dark:text-slate-300' },
+            { id: 'security', name: 'الأمان والخصوصية', count: 400, icon: 'fa-shield-halved', color: 'text-red-600 bg-red-100 dark:bg-red-900/30 dark:text-red-400' },
+            { id: 'apps', name: 'التطبيقات والبرامج', count: 500, icon: 'fa-cubes', color: 'text-orange-600 bg-orange-100 dark:bg-orange-900/30 dark:text-orange-400' },
+            { id: 'others', name: 'أجهزة إلكترونية أخرى', count: 750, icon: 'fa-plug', color: 'text-violet-600 bg-violet-100 dark:bg-violet-900/30 dark:text-violet-400' }
+        ];
+
+        // Starter Batch of Verified Real-World Problems
+        const problems = [
+            {
+                id: 'p1', category: 'phones', icon: 'fa-bolt',
+                title: 'هاتفي لا يشحن أو الشحن بطيء جداً',
+                devices: 'Android • iPhone • الأجهزة اللوحية',
+                causes: ['تراكم الغبار داخل منفذ الشحن.', 'تلف كابل الشحن أو رأس الشاحن.', 'مشكلة مؤقتة في النظام أو درجة حرارة الجهاز.'],
+                steps: ['أعد تشغيل الهاتف وجرّب مقبس كهرباء آخر.', 'استبدل الكابل والشاحن بآخر أصلي ومعتمد.', 'افحص منفذ الشحن بلطف ونظفه بعود خشبي أو هواء مضغوط (دون معادن).', 'تحقق من تحديث النظام وإغلاق التطبيقات الثقيلة أثناء الشحن.'],
+                warning: 'تجنب استخدام إبر معدنية لتنظيف منفذ الشحن أو ترك الهاتف تحت الوسادة أثناء الشحن.',
+                tech: 'إذا كان المنفذ مهتزاً، أو يسخن بشكل غير طبيعي، أو لا يتعرف على أي شاحن أصلي.'
+            },
+            {
+                id: 'p2', category: 'phones', icon: 'fa-battery-quarter',
+                title: 'البطارية تخلص بسرعة عالية',
+                devices: 'جميع الهواتف الذكية',
+                causes: ['تطبيقات تعمل في الخلفية وتستهلك الطاقة.', 'سطوع الشاشة المرتفع وتفعيل GPS وBluetooth دائماً.', 'تدهور العمر الافتراضي للبطارية (صحة البطارية أقل من 80%).'],
+                steps: ['ادخل إلى إعدادات البطارية وتعرّف على أكثر تطبيق يستهلك الشحن.', 'فعّل وضع توفير الطاقة وخفف سطوع الشاشة.', 'أوقف خدمات الموقع للتطبيقات غير الضرورية.', 'حدّث النظام والتطبيقات إلى أحدث إصدار.'],
+                warning: 'لا تستخدم شواحن مقلدة ورخيصة لأنها تُتلف خلايا البطارية بسرعة.',
+                tech: 'إذا لاحظت انتفاخاً في ظهر الهاتف أو انطفاء الجهاز فجأة رغم وجود شحن فوق 20%.'
+            },
+            {
+                id: 'p3', category: 'computers', icon: 'fa-desktop',
+                title: 'الشاشة الزرقاء في Windows (BSOD)',
+                devices: 'كمبيوتر مكتبي • لابتوب Windows 10/11',
+                causes: ['تعارض أو تلف في تعريفات الأجهزة (Drivers).', 'تحديث غير مكتمل لنظام Windows.', 'عطل في الذاكرة العشوائية (RAM) أو وحدة التخزين.'],
+                steps: ['دوّن رمز الخطأ الذي يظهر أسفل الشاشة الزرقاء.', 'أعد التشغيل وافصل أي أجهزة USB خارجية غير ضرورية.', 'حدّث تعريفات البطاقة الرسومية والنظام عبر Windows Update.', 'شغّل فحص ملفات النظام بالأمر sfc /scannow في موجه الأوامر (Admin).'],
+                warning: 'لا تقطع الكهرباء قسرياً أثناء قيام النظام بإصلاح نفسه أو تثبيت تحديث.',
+                tech: 'إذا تكررت الشاشة الزرقاء يومياً أو رفض الجهاز الإقلاع حتى في الوضع الآمن.'
+            },
+            {
+                id: 'p4', category: 'computers', icon: 'fa-gauge-high',
+                title: 'بطء شديد في الكمبيوتر عند التشغيل والعمل',
+                devices: 'Windows 10 / 11',
+                causes: ['كثرة البرامج التي تعمل تلقائياً عند بدء التشغيل.', 'امتلاء القرص الصلب الرئيسي (C:) بالملفات المؤقتة.', 'وجود برمجيات ضارة أو استخدام قرص HDD قديم.'],
+                steps: ['افتح مدير المهام (Ctrl+Shift+Esc) وعطّل برامج بدء التشغيل غير المهمة.', 'احذف الملفات المؤقتة وأفرغ سلة المحذوفات.', 'شغّل فحصاً كاملاً للفيروسات عبر Windows Security.', 'فكّر بالترقية إلى قرص SSD إذا كان جهازك يعمل بقرص HDD.'],
+                warning: 'لا تقم بحذف ملفات النظام من مجلد Windows لتوفير المساحة.',
+                tech: 'إذا كان القرص يصدر صوت طقطقة غريب أو درجة حرارة المعالج تتجاوز 95 درجة باستمرار.'
+            },
+            {
+                id: 'p5', category: 'networks', icon: 'fa-wifi',
+                title: 'ضعف إشارة Wi-Fi وانقطاع الإنترنت المتكرر',
+                devices: 'أجهزة الراوتر • الهواتف • الحواسيب',
+                causes: ['بعد الجهاز عن الراوتر أو وجود جدران سميكة.', 'تداخل القنوات اللاسلكية مع أجهزة الجيران.', 'حاجة الراوتر لإعادة تشغيل أو تحديث برمجي.'],
+                steps: ['أعد تشغيل الراوتر بفصل الكهرباء عنه لمدة 30 ثانية.', 'ضع الراوتر في مكان مركزي ومرتفع بعيداً عن الميكروويف.', 'استخدم تردد 5GHz للأجهزة القريبة للحصول على سرعة أعلى.', 'جرّب تغيير قناة Wi-Fi من إعدادات الراوتر.'],
+                warning: 'لا تضغط زر Reset الصغير إلا إذا كنت تعرف بيانات اشتراك الإنترنت لإعادة الإعداد.',
+                tech: 'إذا كانت لمبة الإنترنت حمراء أو منطفئة في الراوتر بعد التأكد من الكابلات.'
+            },
+            {
+                id: 'p6', category: 'gaming', icon: 'fa-gamepad',
+                title: 'تقطيع الألعاب وانخفاض الإطارات (FPS)',
+                devices: 'PC • PlayStation • Xbox',
+                causes: ['ارتفاع حرارة المعالج أو كرت الشاشة (Thermal Throttling).', 'تحديث قديم لتعريف كرت الشاشة.', 'تشغيل برامج ثقيلة في الخلفية أو إعدادات رسومات عالية جداً.'],
+                steps: ['حدّث تعريف كرت الشاشة (NVIDIA / AMD / Intel).', 'أغلق المتصفح والبرامج غير اللازمة أثناء اللعب.', 'خفّض جودة الظلال والدقة أو فعّل DLSS/FSR.', 'نظّف فتحات التهوية من الغبار لتقليل الحرارة.'],
+                warning: 'تجنب كسر السرعة (Overclocking) العشوائي دون خبرة وتبريد كافٍ.',
+                tech: 'إذا ظهرت ألوان غريبة أو خطوط على الشاشة أو أغلق الجهاز نفسه فوراً عند اللعب.'
+            },
+            {
+                id: 'p7', category: 'tv', icon: 'fa-tv',
+                title: 'الشاشة سوداء في التلفزيون الذكي مع وجود صوت',
+                devices: 'Smart TV (Samsung, LG, Sony...)',
+                causes: ['خلل مؤقت في برمجيات التلفزيون.', 'تلف في إضاءة الخلفية (Backlight).', 'مشكلة في كابل HDMI أو الجهاز المتصل.'],
+                steps: ['افصل التلفزيون عن الكهرباء لمدة دقيقتين ثم أعد توصيله.', 'جرّب منفذ وكابل HDMI آخر.', 'سلّط ضوء هاتفك على الشاشة؛ إذا ظهرت صورة خافتة جداً فالمشكلة بالإضاءة الخلفية.'],
+                warning: 'لا تحاول فتح غطاء التلفزيون الخلفي لوجود مكثفات عالية الجهد.',
+                tech: 'إذا بقيت الشاشة سوداء تماماً بعد فصل الكهرباء وتأكدت من تلف الـ Backlight.'
+            },
+            {
+                id: 'p8', category: 'audio', icon: 'fa-headphones',
+                title: 'ضعف أو انقطاع صوت سماعات البلوتوث',
+                devices: 'AirPods • سماعات لاسلكية • هواتف',
+                causes: ['اتساخ شبكة السماعة بالشمع أو الغبار.', 'تداخل إشارات البلوتوث أو انخفاض بطارية السماعة.', 'اتصال السماعة بجهاز آخر في نفس الوقت.'],
+                steps: ['قم بإلغاء الاقتران (Forget Device) وأعد توصيل السماعة.', 'تأكد من شحن السماعة والعلبة بالكامل.', 'نظف شبكة السماعة بفرشاة جافة وناعمة جداً.'],
+                warning: 'لا تستخدم الماء أو الكحول المباشر داخل فتحات الصوت.',
+                tech: 'إذا كان أحد الجانبين لا يعمل أبداً حتى بعد إعادة ضبط المصنع للسماعة.'
+            },
+            {
+                id: 'p9', category: 'security', icon: 'fa-shield-virus',
+                title: 'الاشتباه بوجود تطبيق ضار أو فيروس في الهاتف',
+                devices: 'Android • iPhone',
+                causes: ['تثبيت تطبيقات من خارج المتجر الرسمي (APK مجهولة).', 'الضغط على روابط إعلانية أو احتيالية.', 'منح صلاحيات خطيرة لتطبيقات غير موثوقة.'],
+                steps: ['اقطع الاتصال بالإنترنت فوراً إن لاحظت نشاطاً غريباً.', 'احذف أي تطبيقات حديثة أو غير معروفة.', 'شغّل فحص Play Protect في أندرويد.', 'غيّر كلمات مرور حساباتك المهمة من جهاز آخر آمن.'],
+                warning: 'لا تقم أبداً بدفع أي أموال لجهات تدّعي أنها ستفك قفل هاتفك.',
+                tech: 'إذا استمرت الإعلانات المنبثقة أو استهلاك البيانات المفرط؛ قد تحتاج لنسخ ملفاتك وعمل إعادة ضبط مصنع.'
+            }
+        ];
+
+        // Render Categories Grid
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map(cat => `
+                <button onclick="filterCategory('${cat.id}')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-tech-500 hover:shadow-lg transition text-start flex flex-col justify-between gap-3 group">
+                    <div class="w-11 h-11 rounded-xl ${cat.color} flex items-center justify-center text-xl group-hover:scale-110 transition">
+                        <i class="fa-solid ${cat.icon}"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${cat.name}</h3>
+                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">هدف: ${cat.count} مشكلة</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Render Problems Cards
+        function renderProblems(list = problems, titleText = 'أحدث المشاكل التقنية وحلولها الموثقة') {
+            document.getElementById('problemsHeading').textContent = titleText;
+            const grid = document.getElementById('problemsGrid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500">لا توجد مشاكل مضافة في هذا القسم بعد — جاري إضافتها ضمن الدفعات القادمة!</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(p => {
+                const cat = categories.find(c => c.id === p.category) || categories[0];
+                return `
+                    <article onclick="openProblemModal('${p.id}')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-tech-500 hover:shadow-xl transition flex flex-col justify-between gap-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${cat.color}">${cat.name}</span>
+                                <i class="fa-solid ${p.icon} text-slate-400 group-hover:text-tech-500 transition"></i>
+                            </div>
+                            <h3 class="font-extrabold text-base md:text-lg text-slate-900 dark:text-white leading-snug">${p.title}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">${p.devices}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-tech-600 dark:text-cyber-400">
+                            <span>عرض الحل الكامل والخطوات</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Category Filter
+        function filterCategory(catId) {
+            const resetBtn = document.getElementById('resetFilterBtn');
+            if (catId === 'all') {
+                resetBtn.classList.add('hidden');
+                renderProblems(problems, 'أحدث المشاكل التقنية وحلولها الموثقة');
+            } else {
+                const cat = categories.find(c => c.id === catId);
+                resetBtn.classList.remove('hidden');
+                const filtered = problems.filter(p => p.category === catId);
+                renderProblems(filtered, `قسم: ${cat.name}`);
+                document.getElementById('problemsSection').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Open Dedicated Problem Modal
+        function openProblemModal(id) {
+            const p = problems.find(x => x.id === id);
+            if (!p) return;
+            const cat = categories.find(c => c.id === p.category) || categories[0];
+
+            document.getElementById('mIcon').className = `w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${cat.color}`;
+            document.getElementById('mIcon').innerHTML = `<i class="fa-solid ${p.icon}"></i>`;
+            document.getElementById('mCategory').textContent = cat.name;
+            document.getElementById('mTitle').textContent = p.title;
+            document.getElementById('mDevices').textContent = `الأجهزة المتأثرة: ${p.devices}`;
+            document.getElementById('mCauses').innerHTML = p.causes.map(c => `<li>${c}</li>`).join('');
+            document.getElementById('mSteps').innerHTML = p.steps.map(s => `<li class="font-medium">${s}</li>`).join('');
+            document.getElementById('mWarning').textContent = p.warning;
+            document.getElementById('mTech').textContent = p.tech;
+
+            document.getElementById('problemModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProblemModal() {
+            document.getElementById('problemModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function rateSolution(isHelpful) {
+            showToast(isHelpful ? 'شكراً لتقييمك! يسعدنا أن الحل ساعدك.' : 'شكراً لملاحظتك! سنعمل على تحسين هذا الدليل.');
+        }
+
+        // Smart Search
+        function setSearch(val) {
+            document.getElementById('techSearch').value = val;
+            performSearch();
+        }
+
+        function clearSearch() {
+            document.getElementById('techSearch').value = '';
+            document.getElementById('searchResults').classList.add('hidden');
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+        }
+
+        function performSearch() {
+            const q = document.getElementById('techSearch').value.trim().toLowerCase();
+            const box = document.getElementById('searchResults');
+            const list = document.getElementById('searchResultsList');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (!q) {
+                box.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+            clearBtn.classList.remove('hidden');
+
+            const matches = problems.filter(p => {
+                const hay = (p.title + ' ' + p.devices + ' ' + p.causes.join(' ') + ' ' + p.steps.join(' ')).toLowerCase();
+                return hay.includes(q);
+            });
+
+            document.getElementById('searchCount').textContent = `تم العثور على ${matches.length} نتيجة`;
+            if (matches.length === 0) {
+                list.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">لا توجد نتيجة مطابقة حالياً. جرّب: شحن، بطارية، شاشة زرقاء، Wi-Fi، FPS</div>`;
+            } else {
+                list.innerHTML = matches.map(p => {
+                    const cat = categories.find(c => c.id === p.category) || categories[0];
+                    return `
+                        <button onclick="openProblemModal('${p.id}')" class="w-full p-4 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition text-start">
+                            <div>
+                                <div class="font-bold text-slate-900 dark:text-white text-sm">${p.title}</div>
+                                <div class="text-xs text-slate-500">${cat.name} • ${p.devices}</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-left text-slate-400"></i>
+                        </button>
+                    `;
+                }).join('');
+            }
+            box.classList.remove('hidden');
+        }
+
+        // Interactive Tech Assistant
+        function openAssistant() {
+            document.getElementById('assistant').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function runAssistantDiagnosis() {
+            const device = document.getElementById('assistantDevice').value;
+            const symptom = document.getElementById('assistantSymptom').value.trim().toLowerCase();
+            const resBox = document.getElementById('assistantResult');
+
+            let match = problems.find(p => p.category === device && (!symptom || p.title.toLowerCase().includes(symptom) || p.steps.join(' ').toLowerCase().includes(symptom)));
+            if (!match) match = problems.find(p => p.category === device);
+
+            if (match) {
+                resBox.innerHTML = `
+                    <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">تم العثور على أفضل حل مطابق:</div>
+                    <div class="font-extrabold text-base">${match.title}</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">الخطوة الأولى: ${match.steps[0]}</p>
+                    <button onclick="openProblemModal('${match.id}')" class="mt-2 px-4 py-2 rounded-lg bg-tech-600 text-white text-xs font-bold hover:bg-tech-700 transition">افتح الدليل الكامل</button>
+                `;
+            } else {
+                resBox.innerHTML = `<div class="text-sm text-slate-500">لم نجد تطابقاً دقيقاً بعد؛ جرّب البحث في الأعلى أو تصفح الأقسام الـ 12.</div>`;
+            }
+            resBox.classList.remove('hidden');
+        }
+
+        // Theme & Toast
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        // Device Login Logic (accepts any non-empty input)
+        function handleDeviceLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('deviceNameInput');
+            const name = input.value.trim();
+            if (!name) return;
+            localStorage.setItem('techHelpDeviceName', name);
+            applyDeviceSession(name);
+            showToast(`أهلاً بك! تم تسجيل جهازك: ${name}`);
+        }
+
+        function applyDeviceSession(name) {
+            document.getElementById('loginOverlay').classList.add('hidden');
+            document.getElementById('currentDeviceName').textContent = name;
+            const badge = document.getElementById('deviceBadge');
+            badge.classList.remove('hidden');
+            badge.classList.add('inline-flex');
+        }
+
+        function logoutDevice() {
+            localStorage.removeItem('techHelpDeviceName');
+            document.getElementById('deviceNameInput').value = '';
+            document.getElementById('loginOverlay').classList.remove('hidden');
+        }
+
+        window.onload = function() {
+            renderCategories();
+            renderProblems();
+            const savedDevice = localStorage.getItem('techHelpDeviceName');
+            if (savedDevice) {
+                applyDeviceSession(savedDevice);
+            }
+        };
+    </script>
+</body>
+</html>
